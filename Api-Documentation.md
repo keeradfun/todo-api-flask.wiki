@@ -284,4 +284,59 @@ Authorization: Bearer <jwt_token>
   }
   ```
 
+### Filter
+
+- **End Point** : '/filter'
+- **Method** : 'POST'
+- **Authentication** : Required
+- **Description** : To filter tasks based on specific fields, use the following filters:
+
+  ```
+  Title: Filters tasks that contain the specified string in the title.
+  Description: Filters tasks that contain the specified string in the description.
+  Status: Filters tasks based on their status. The allowed options are 'PENDING', 'ONGOING', and 'COMPLETED'.
+  Deadline: Filters tasks that have a deadline matching the specified datetime.
+  ```
+
+- **Request Body** :
+
+  ```
+  {
+    "title" : "my",
+    "description" : "This",
+    "deadline" : "2023-06-26T08:49:01+0000",
+    "status" : "PENDING"
+  }
+  ```
+
+- **Success Response** -
+
+  ```
+  {
+    "status": true,
+    "tasks": [
+        {
+            "title": "my first taks",
+            "id": 1,
+            "status": "PENDING",
+            "updated_at": null,
+            "description": "This task shall be done",
+            "created_at": "2023-06-27T13:22:04.409082+05:30",
+            "deadline": "2023-06-26T14:19:01"
+        },
+        {
+            "title": "my first taks",
+            "id": 2,
+            "status": "PENDING",
+            "updated_at": null,
+            "description": "This task shall be done",
+            "created_at": "2023-06-27T13:24:06.507318+05:30",
+            "deadline": "2023-06-26T14:19:01"
+        }
+    ]
+  }
+
+  ```
+
+
 
