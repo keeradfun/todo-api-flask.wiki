@@ -124,7 +124,7 @@ Authorization: Bearer <jwt_token>
   ```
 
 ## User
-
+**Base Url** - https://yourdomain.com/users
 ### Get user data by id
 
 - **End Point** : '/user/:id'
