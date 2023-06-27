@@ -67,3 +67,34 @@ Authorization: Bearer <jwt_token>
   }
 
   ```
+
+### Login
+
+- **End Point** : '/users'
+- **Authentication** : Required and the user should be super admin
+- **Method** : 'GET'
+- **Description** : Get list of users.
+- **Success Response** -
+
+  ```
+  {
+    "status": true,
+    "users": [
+        {
+            "email": "user1@example.com",
+            "id": 1,
+            "username": "user1",
+            "superadmin": false,
+            "active": false
+        },
+        {
+            "email": "user2@example.com",
+            "id": 2,
+            "username": "user2",
+            "superadmin": false,
+            "active": false
+        }
+    ]
+  }
+
+  ```
