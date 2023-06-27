@@ -36,3 +36,34 @@ Authorization: Bearer <jwt_token>
   }
 
   ```
+
+### Login
+
+- **End Point** : '/login'
+- **Method** : 'POST'
+- **Description** : Authenticate and retrieve the JWT token for a user.
+- **Request Body** :
+
+  ```
+  {
+    "email" : "tommy@domain.com",
+    "password" : "supersecretpassword"
+  }
+  ```
+
+- **Success Response** -
+
+  ```
+  {
+    "status": true,
+    "user": {
+        "email": "tommy@domain.com",
+        "id": 1,
+        "username": "keera",
+        "superadmin": false,
+        "active": true
+    },
+    "token": "supersecretjwttoken"
+  }
+
+  ```
