@@ -212,3 +212,76 @@ Authorization: Bearer <jwt_token>
 
   ```
 
+## Tasks
+
+**Base Url** - https://yourdomain.com/tasks
+
+### Create
+
+- **End Point** : '/'
+- **Method** : 'POST'
+- **Authentication** : Required
+- **Description** : Create a new task for authenticated user
+- **Request Body** :
+
+  ```
+  {
+    "title" : "my first taks",
+    "description" : "This task shall be done",
+    "deadline" : "2023-06-26T08:49:01+0000"
+  }
+  ```
+
+- **Success Response** -
+
+  ```
+  {
+    "status": true,
+    "task": {
+        "title": "my first taks",
+        "id": 1,
+        "status": "PENDING",
+        "updated_at": null,
+        "description": "This task shall be done",
+        "created_at": "2023-06-27T13:22:04.409082+05:30",
+        "deadline": "2023-06-26T14:19:01"
+    }
+  }
+
+  ```
+
+### Get tasks list
+
+- **End Point** : '/'
+- **Authentication** : Required
+- **Method** : 'GET'
+- **Description** : Get list of all the tasks created by the authenticated user.
+- **Success Response** -
+
+  ```
+  {
+    "status": true,
+    "tasks": [
+        {
+            "title": "my first taks",
+            "id": 1,
+            "status": "PENDING",
+            "updated_at": null,
+            "description": "This task shall be done",
+            "created_at": "2023-06-27T13:22:04.409082+05:30",
+            "deadline": "2023-06-26T14:19:01"
+        },
+        {
+            "title": "my first taks",
+            "id": 2,
+            "status": "PENDING",
+            "updated_at": null,
+            "description": "This task shall be done",
+            "created_at": "2023-06-27T13:24:06.507318+05:30",
+            "deadline": "2023-06-26T14:19:01"
+        }
+    ]
+  }
+  ```
+
+
