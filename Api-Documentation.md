@@ -68,7 +68,7 @@ Authorization: Bearer <jwt_token>
 
   ```
 
-### Login
+### Get users list
 
 - **End Point** : '/users'
 - **Authentication** : Required and the user should be super admin
