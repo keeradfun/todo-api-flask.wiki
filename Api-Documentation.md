@@ -140,22 +140,13 @@ Authorization: Bearer <jwt_token>
   ```
   {
     "status": true,
-    "users": [
-        {
-            "email": "user1@example.com",
-            "id": 1,
-            "username": "user1",
-            "superadmin": false,
-            "active": false
-        },
-        {
-            "email": "user2@example.com",
-            "id": 2,
-            "username": "user2",
-            "superadmin": false,
-            "active": false
-        }
-    ]
+    "user": {
+        "email": "user1@example.com",
+        "id": 1,
+        "username": "user1",
+        "superadmin": false,
+        "active": false
+    }
   }
 
   ```
