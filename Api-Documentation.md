@@ -338,5 +338,100 @@ Authorization: Bearer <jwt_token>
 
   ```
 
+## Task
+
+**Base Url** - https://yourdomain.com/task
+
+### Get task by id
+
+- **End Point** : '/:id'
+- **Authentication** : Required and taskid should be created by the user
+- **Method** : 'GET'
+- **Description** : Get task data
+- **Param** :
+  ```
+      id :  Integer task id
+  ```
+- **Success Response** -
+
+  ```
+  {
+    "status": true,
+    "user": {
+        "title": "my first taks",
+        "id": 1,
+        "status": "PENDING",
+        "updated_at": null,
+        "description": "This task shall be done",
+        "created_at": "2023-06-27T13:22:04.409082+05:30",
+        "deadline": "2023-06-26T14:19:01"
+    }
+  }
+
+  ```
+
+### Update task
+
+- **End Point** : '/:id'
+- **Authentication** : Required and the task should be created by the user
+- **Method** : 'PUT'
+- **Description** : Update task created the the user
+- **Param** :
+
+  ```
+    id :  Integer user id
+  ```
+
+  - **Request Body** :
+
+    ```
+    {
+            "title" : "THis is changed task",
+            "description" : "changed it so that you can see",
+            "status" : "COMPLETED",
+            "deadline" : "2023-06-23T14:19:01"
+
+    }
+    ```
+
+- **Success Response** -
+
+  ```
+  {
+    "status": true,
+    "user": {
+        "title": "THis is changed task",
+        "id": 1,
+        "status": "COMPLETED",
+        "updated_at": "2023-06-27T13:33:48.075816+05:30",
+        "description": "changed it so that you can see",
+        "created_at": "2023-06-27T13:22:04.409082+05:30",
+        "deadline": "2023-06-23T14:19:01"
+    }
+  }
+
+  ```
+
+### Delete task
+
+- **End Point** : '/:id'
+- **Authentication** : Required and the task should be created by the user
+- **Method** : 'DELETE'
+- **Description** : Delete a task
+- **Param** :
+  ```
+      id :  Integer task id
+  ```
+- **Success Response** -
+
+  ```
+  {
+    "status": true,
+    "message": "success"
+  }
+
+  ```
+
+
 
 
