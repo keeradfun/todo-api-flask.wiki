@@ -98,3 +98,28 @@ Authorization: Bearer <jwt_token>
   }
 
   ```
+
+### Update password
+
+- **End Point** : '/'
+- **Method** : 'PUT'
+- **Description** : Update new password.
+- **Request Body** :
+
+  ```
+  {
+    "password" : "SuperSecretPassword",
+    "password2" : "SuperSecretPassword"
+  }
+  ```
+
+- **Success Response** -
+
+  ```
+  {
+    "status": true,
+    "message": "success"
+  }
+
+  ```
+
