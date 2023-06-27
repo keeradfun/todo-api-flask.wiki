@@ -124,13 +124,15 @@ Authorization: Bearer <jwt_token>
   ```
 
 ## User
-**Base Url** - https://yourdomain.com/users
+
+**Base Url** - https://yourdomain.com/user
+
 ### Get user data by id
 
-- **End Point** : '/user/:id'
+- **End Point** : '/:id'
 - **Authentication** : Required and the user should be super admin or user id should be equal to the param id
 - **Method** : 'GET'
-- **Description** : Get list of users.
+- **Description** : Get user data
 - **Param** :
   ```
       id :  Integer user id
@@ -147,6 +149,65 @@ Authorization: Bearer <jwt_token>
         "superadmin": false,
         "active": false
     }
+  }
+
+  ```
+
+### Update user
+
+- **End Point** : '/:id'
+- **Authentication** : Required and the user should be super admin
+- **Method** : 'PUT'
+- **Description** : Get user data
+- **Param** :
+
+  ```
+    id :  Integer user id
+  ```
+
+  - **Request Body** :
+
+    ```
+        {
+            "email" : "example@email.com",
+            "active" : true,
+            "username" : "dommy",
+            "superadmin" : false
+        }
+    ```
+
+- **Success Response** -
+
+  ```
+  {
+    "status": true,
+    "user": {
+        "email": "example@email.com",
+        "id": 2,
+        "username": "dommy",
+        "superadmin": false,
+        "active": true
+    }
+  }
+
+  ```
+
+### Delete user
+
+- **End Point** : '/:id'
+- **Authentication** : Required and the user should be super admin and can not delete the same user
+- **Method** : 'DELETE'
+- **Description** : Delete a user
+- **Param** :
+  ```
+      id :  Integer user id
+  ```
+- **Success Response** -
+
+  ```
+  {
+    "status": true,
+    "message": "success"
   }
 
   ```
